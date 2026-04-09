@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — LOHOUNME Oria Méora Sèdo</title>
+
+    <!-- Polices Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap"
+        rel="stylesheet" />
+
+    <!-- CDN Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        :root {
+            --bg: #f7f4ef;
+            --bg2: #ffffff;
+            --surface: #fdfbf8;
+            --border: #e8e1d6;
+            --border2: #d4cbc0;
+            --teal: #2a7a6f;
+            --teal-light: #3a9e91;
+            --teal-pale: #e8f4f2;
+            --sand: #c4935a;
+            --sand-pale: #fdf3e8;
+            --text: #1a1814;
+            --muted: #7a7068;
+            --light: #b0a898;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 400;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border2);
+            border-radius: 3px;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5rem;
+            background: rgba(247, 244, 239, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            animation: fadeDown .8s ease forwards;
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: var(--teal);
+            letter-spacing: .02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: .78rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--muted);
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        /* ── HERO ── */
+        #accueil {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 7rem 5rem 4rem;
+            gap: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #accueil::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(42, 122, 111, .06) 0%, transparent 70%);
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            top: 120px;
+            right: 40px;
+            width: 180px;
+            height: 180px;
+            background-image: radial-gradient(circle, var(--border2) 1.2px, transparent 1.2px);
+            background-size: 18px 18px;
+            opacity: .6;
+            pointer-events: none;
+        }
+
+        .hero-left {
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: var(--teal-pale);
+            color: var(--teal);
+            border: 1px solid rgba(42, 122, 111, .2);
+            border-radius: 100px;
+            padding: .35rem 1rem;
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp .6s .3s ease forwards;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--teal);
+            display: inline-block;
+        }
+
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -.01em;
+            opacity: 0;
+            animation: fadeUp .7s .45s ease forwards;
+        }
+
+        .hero-name .last {
+            display: block;
+            color: var(--teal);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .hero-title {
+            margin-top: 1rem;
+            font-size: .95rem;
+            font-weight: 500;
+            color: var(--sand);
+            letter-spacing: .04em;
+            opacity: 0;
+            animation: fadeUp .6s .6s ease forwards;
+        }
+
+        .hero-desc {
+            margin-top: 1.4rem;
+            font-size: .95rem;
+            color: var(--muted);
+            line-height: 1.85;
+            max-width: 480px;
+            opacity: 0;
+            animation: fadeUp .7s .75s ease forwards;
+        }
+
+        .hero-cta {
+            margin-top: 2.4rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp .7s .9s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .75rem 1.6rem;
+            font-size: .8rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all .25s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--teal);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--teal-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(42, 122, 111, .25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--teal);
+            border: 1.5px solid var(--teal);
+        }
+
+        .btn-outline:hover {
+            background: var(--teal-pale);
+            transform: translateY(-2px);
+        }
+
+        .hero-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .06);
+            opacity: 0;
+            animation: fadeUp .8s 1s ease forwards;
+        }
+
+        .hero-card-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal-pale), #d4ede9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+            border: 3px solid rgba(42, 122, 111, .15);
+            color: var(--teal);
+        }
+
+        .hero-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: .3rem;
+        }
+
+        .hero-card p {
+            font-size: .82rem;
+            color: var(--muted);
+            margin-bottom: 1.4rem;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+            font-size: .82rem;
+            color: var(--muted);
+            padding: .55rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row .icon {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            color: var(--teal);
+        }
+
+        .info-row strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* ── SECTION ── */
+        section {
+            padding: 5.5rem 5rem;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-num {
+            font-family: 'DM Mono', monospace;
+            font-size: .65rem;
+            letter-spacing: .15em;
+            color: var(--teal);
+            background: var(--teal-pale);
+            padding: .25rem .6rem;
+            border-radius: 3px;
+        }
+
+        .section-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: .65rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--light);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.7rem);
+            font-weight: 400;
+            letter-spacing: -.01em;
+            margin-bottom: 3rem;
+        }
+
+        .section-title em {
+            color: var(--teal);
+            font-style: italic;
+        }
+
+        section:nth-child(even) {
+            background: var(--bg2);
+        }
+
+        /* ── COMPÉTENCES ── */
+        .skills-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .skills-col h4 {
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1.2rem;
+            padding-bottom: .6rem;
+            border-bottom: 2px solid var(--teal-pale);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .9rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skill-left {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+        }
+
+        .skill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--teal);
+            flex-shrink: 0;
+        }
+
+        .skill-name {
+            font-size: .92rem;
+            font-weight: 500;
+        }
+
+        .skill-sub {
+            font-size: .76rem;
+            color: var(--muted);
+            margin-top: .1rem;
+        }
+
+        .skill-level {
+            font-family: 'DM Mono', monospace;
+            font-size: .65rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--sand);
+            background: var(--sand-pale);
+            padding: .2rem .55rem;
+            border-radius: 3px;
+        }
+
+        .soft-grid {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: .8rem;
+        }
+
+        .soft-card {
+            background: var(--teal-pale);
+            border: 1px solid rgba(42, 122, 111, .15);
+            border-radius: 8px;
+            padding: .9rem 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            font-size: .88rem;
+            font-weight: 500;
+            color: var(--teal);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .soft-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(42, 122, 111, .12);
+        }
+
+        /* ── PROJETS / AMBITIONS ── */
+        .ambition-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .ambition-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .08);
+        }
+
+        .ambition-head {
+            background: linear-gradient(135deg, var(--teal), var(--teal-light));
+            padding: 2rem;
+            color: white;
+        }
+
+        .ambition-icon {
+            font-size: 2.2rem;
+            margin-bottom: .8rem;
+            display: block;
+        }
+
+        .ambition-head h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .ambition-body {
+            padding: 1.8rem;
+        }
+
+        .ambition-body p {
+            font-size: .9rem;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .ambition-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem;
+            margin-top: 1.2rem;
+        }
+
+        .a-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: .62rem;
+            letter-spacing: .07em;
+            padding: .25rem .6rem;
+            background: var(--teal-pale);
+            color: var(--teal);
+            border: 1px solid rgba(42, 122, 111, .2);
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* ── TIMELINE ── */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .tl-group h4 {
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+
+        .tl-group h4::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border2);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 1.8rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 0;
+            width: 1.5px;
+            background: linear-gradient(to bottom, var(--teal), var(--border));
+        }
+
+        .tl-item {
+            position: relative;
+            padding-bottom: 2.2rem;
+        }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -1.8rem;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--bg2);
+            border: 2.5px solid var(--teal);
+            box-shadow: 0 0 0 3px var(--teal-pale);
+        }
+
+        .tl-date {
+            font-family: 'DM Mono', monospace;
+            font-size: .65rem;
+            letter-spacing: .1em;
+            color: var(--teal);
+            margin-bottom: .4rem;
+        }
+
+        .tl-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: .15rem;
+        }
+
+        .tl-place {
+            font-size: .8rem;
+            color: var(--sand);
+            font-weight: 500;
+            margin-bottom: .5rem;
+        }
+
+        .tl-desc {
+            font-size: .85rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* ── CONTACT ── */
+        #contact {
+            background: var(--bg);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .contact-left h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            line-height: 1.45;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: .9rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: .88rem;
+        }
+
+        .contact-detail:last-child {
+            border-bottom: none;
+        }
+
+        .c-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--teal-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--teal);
+            flex-shrink: 0;
+        }
+
+        .c-label {
+            font-size: .7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--light);
+        }
+
+        .c-value {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .c-value a {
+            color: var(--teal);
+            text-decoration: none;
+        }
+
+        .c-value a:hover {
+            text-decoration: underline;
+        }
+
+        /* form */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: .45rem;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            background: var(--bg2);
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: .88rem;
+            padding: .75rem 1rem;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(42, 122, 111, .1);
+        }
+
+        textarea {
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--teal);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: .9rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: .85rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .25s, transform .2s, box-shadow .2s;
+            margin-top: .5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-submit:hover {
+            background: var(--teal-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(42, 122, 111, .25);
+        }
+
+        #form-success {
+            display: none;
+            background: var(--teal-pale);
+            border: 1px solid rgba(42, 122, 111, .25);
+            border-radius: 6px;
+            padding: 1rem;
+            font-size: .88rem;
+            color: var(--teal);
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--text);
+            color: rgba(255, 255, 255, .5);
+            padding: 2rem 5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: .75rem;
+            letter-spacing: .06em;
+        }
+
+        footer .logo-f {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, .9);
+        }
+
+        footer span {
+            color: var(--teal-light);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            nav {
+                padding: 1.1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section,
+            #accueil {
+                padding: 4rem 1.5rem;
+            }
+
+            #accueil {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                display: none;
+            }
+
+            .skills-wrapper,
+            .timeline-grid,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: .5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">Oria Méora Sèdo</div>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#parcours">Parcours</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="accueil">
+        <div class="hero-pattern"></div>
+        <div class="hero-left">
+            <div class="hero-badge">Étudiante · Licence 1 MIA</div>
+            <h1 class="hero-name">
+                LOHOUNME
+                <span class="last">Oria Méora Sèdo</span>
+            </h1>
+            <p class="hero-title">Mathématiques &amp; Informatique Appliquées — Future Ingénieure</p>
+            <p class="hero-desc">
+                Titulaire d'un baccalauréat scientifique, je poursuis actuellement mes études
+                en Licence 1 MIA. Passionnée par la conception, l'analyse et les nouvelles technologies,
+                j'aspire à devenir ingénieure en informatique et à contribuer au développement
+                numérique du <strong>Bénin</strong> et de l'<strong>Afrique de l'Ouest</strong>.
+            </p>
+            <div class="hero-cta">
+                <a href="#parcours" class="btn btn-primary">Mon parcours <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#contact" class="btn btn-outline">Me contacter</a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-card-avatar"><i class="fa-solid fa-laptop-code"></i></div>
+            <h3>LOHOUNME Oria</h3>
+            <p>Étudiante en informatique au Bénin</p>
+            <div class="info-row">
+                <span class="icon"><i class="fa-solid fa-location-dot"></i></span>
+                <span><strong>Abomey-Calavi</strong>, Quartier Tankpè Togoudo, Bénin</span>
+            </div>
+            <div class="info-row">
+                <span class="icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <span>Licence 1 <strong>Mathématiques Informatique Appliquées</strong></span>
+            </div>
+            <div class="info-row">
+                <span class="icon"><i class="fa-solid fa-bullseye"></i></span>
+                <span>Objectif : <strong>Ingénieure en Informatique</strong></span>
+            </div>
+            <div class="info-row">
+                <span class="icon"><i class="fa-solid fa-earth-africa"></i></span>
+                <span>Impact visé : <strong>Afrique de l'Ouest</strong></span>
+            </div>
+            <div class="info-row">
+                <span class="icon"><i class="fa-solid fa-envelope"></i></span>
+                <span><a href="mailto:meoralohounme@gmail.com"
+                        style="color:var(--teal);text-decoration:none">meoralohounme@gmail.com</a></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section id="competences">
+        <div class="section-label">
+            <span class="section-num">01</span>
+            <span class="section-tag">Ce que je sais faire</span>
+        </div>
+        <h2 class="section-title">Mes <em>Compétences</em></h2>
+
+        <div class="skills-wrapper">
+            <div class="skills-col">
+                <h4><i class="fa-solid fa-desktop"></i> Compétences Informatiques</h4>
+                <div class="skill-item">
+                    <div class="skill-left">
+                        <div class="skill-dot"></div>
+                        <div>
+                            <div class="skill-name">Microsoft Word</div>
+                            <div class="skill-sub">Traitement de texte, mise en page</div>
+                        </div>
+                    </div>
+                    <span class="skill-level">Bonne maîtrise</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-left">
+                        <div class="skill-dot"></div>
+                        <div>
+                            <div class="skill-name">Microsoft PowerPoint</div>
+                            <div class="skill-sub">Présentations, diaporamas</div>
+                        </div>
+                    </div>
+                    <span class="skill-level">Bonne maîtrise</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-left">
+                        <div class="skill-dot"></div>
+                        <div>
+                            <div class="skill-name">Canva</div>
+                            <div class="skill-sub">Design graphique, visuels</div>
+                        </div>
+                    </div>
+                    <span class="skill-level">Bonne maîtrise</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-left">
+                        <div class="skill-dot"></div>
+                        <div>
+                            <div class="skill-name">Bureautique générale</div>
+                            <div class="skill-sub">Outils numériques, initiation informatique</div>
+                        </div>
+                    </div>
+                    <span class="skill-level">Acquis</span>
+                </div>
+            </div>
+
+            <div class="skills-col">
+                <h4><i class="fa-solid fa-brain"></i> Compétences Transversales</h4>
+                <div class="soft-grid">
+                    <div class="soft-card"><i class="fa-solid fa-palette"></i> Esprit créatif</div>
+                    <div class="soft-card"><i class="fa-solid fa-eye"></i> Sens de l'observation</div>
+                    <div class="soft-card"><i class="fa-solid fa-handshake"></i> Travail en équipe</div>
+                    <div class="soft-card"><i class="fa-solid fa-pen-nib"></i> Dessin &amp; Illustration</div>
+                    <div class="soft-card"><i class="fa-solid fa-ruler-combined"></i> Rigueur analytique</div>
+                    <div class="soft-card"><i class="fa-solid fa-lightbulb"></i> Curiosité intellectuelle</div>
+                    <div class="soft-card"><i class="fa-solid fa-book-open"></i> Capacité d'apprentissage</div>
+                    <div class="soft-card"><i class="fa-solid fa-rocket"></i> Sens de l'initiative</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section id="projets">
+        <div class="section-label">
+            <span class="section-num">02</span>
+            <span class="section-tag">Ambitions &amp; Projets</span>
+        </div>
+        <h2 class="section-title">Mes <em>Projets</em></h2>
+
+        <div class="projects-grid">
+            <div class="ambition-card">
+                <div class="ambition-head">
+                    <span class="ambition-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                    <h3>Sécurité Numérique en Afrique</h3>
+                </div>
+                <div class="ambition-body">
+                    <p>
+                        Contribuer au renforcement de la cybersécurité au Bénin et en Afrique de l'Ouest,
+                        où la sécurité numérique est un enjeu stratégique majeur pour les institutions,
+                        les entreprises et les citoyens.
+                    </p>
+                    <div class="ambition-tags">
+                        <span class="a-tag">Cybersécurité</span>
+                        <span class="a-tag">Bénin</span>
+                        <span class="a-tag">Protection des données</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ambition-card">
+                <div class="ambition-head" style="background: linear-gradient(135deg, #8b6914, #c4935a)">
+                    <span class="ambition-icon"><i class="fa-solid fa-microchip"></i></span>
+                    <h3>Intelligence Artificielle Locale</h3>
+                </div>
+                <div class="ambition-body">
+                    <p>
+                        Explorer et développer des solutions d'intelligence artificielle adaptées aux
+                        réalités africaines — langues locales, accès limité aux ressources —
+                        pour démocratiser la technologie sur le continent.
+                    </p>
+                    <div class="ambition-tags">
+                        <span class="a-tag">IA</span>
+                        <span class="a-tag">Machine Learning</span>
+                        <span class="a-tag">Innovation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ambition-card">
+                <div class="ambition-head" style="background: linear-gradient(135deg, #1a6b8a, #2a9abf)">
+                    <span class="ambition-icon"><i class="fa-solid fa-chart-pie"></i></span>
+                    <h3>Gestion des Données Massives</h3>
+                </div>
+                <div class="ambition-body">
+                    <p>
+                        Travailler sur la gestion et l'analyse des données massives (Big Data) pour
+                        accompagner la transformation numérique des organisations ouest-africaines
+                        et améliorer la prise de décision.
+                    </p>
+                    <div class="ambition-tags">
+                        <span class="a-tag">Big Data</span>
+                        <span class="a-tag">Analyse</span>
+                        <span class="a-tag">Afrique de l'Ouest</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ambition-card">
+                <div class="ambition-head" style="background: linear-gradient(135deg, #5a3e8a, #8a6abf)">
+                    <span class="ambition-icon"><i class="fa-solid fa-user-graduate"></i></span>
+                    <h3>Projet Académique en cours</h3>
+                </div>
+                <div class="ambition-body">
+                    <p>
+                        Dans le cadre de ma Licence MIA, je développe progressivement mes compétences
+                        en mathématiques appliquées et en programmation, posant les bases solides
+                        de ma future carrière d'ingénieure informatique.
+                    </p>
+                    <div class="ambition-tags">
+                        <span class="a-tag">Mathématiques</span>
+                        <span class="a-tag">Algorithmique</span>
+                        <span class="a-tag">Licence MIA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section id="parcours">
+        <div class="section-label">
+            <span class="section-num">03</span>
+            <span class="section-tag">Éducation &amp; Expérience</span>
+        </div>
+        <h2 class="section-title">Formation &amp; <em>Expériences</em></h2>
+
+        <div class="timeline-grid">
+            <!-- FORMATIONS -->
+            <div class="tl-group">
+                <h4><i class="fa-solid fa-graduation-cap"></i> Formations</h4>
+                <div class="timeline">
+                    <div class="tl-item">
+                        <div class="tl-date">2025 — En cours</div>
+                        <div class="tl-title">Licence 1 Mathématiques Informatique Appliquées</div>
+                        <div class="tl-place">Université — Bénin</div>
+                        <p class="tl-desc">Première année de licence orientée vers les mathématiques appliquées,
+                            l'algorithmique et les fondamentaux de l'informatique. Objectif : devenir ingénieure en
+                            informatique.</p>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-date">2024 — 2025</div>
+                        <div class="tl-title">Diplôme du Baccalauréat Scientifique</div>
+                        <div class="tl-place">Collège Catholique Père Aupiais de Godomey</div>
+                        <p class="tl-desc">Obtention du Baccalauréat série scientifique, avec des bases solides en
+                            mathématiques, physique et sciences, à l'origine de mon orientation vers l'informatique.</p>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-date">2021 — 2022</div>
+                        <div class="tl-title">Brevet d'Études du Premier Cycle (BEPC)</div>
+                        <div class="tl-place">Collège Catholique Père Aupiais de Godomey</div>
+                        <p class="tl-desc">Validation du premier cycle du secondaire avec mention. Renforcement des
+                            connaissances générales et scientifiques.</p>
+                    </div>
+                    <div class="tl-item" style="padding-bottom:0">
+                        <div class="tl-date">2017 — 2018</div>
+                        <div class="tl-title">Certificat d'Études Primaires (CEP)</div>
+                        <div class="tl-place">École Primaire Sainte Marguerite</div>
+                        <p class="tl-desc">Obtention du Certificat d'Études Primaires, premier jalons d'un parcours
+                            scolaire rigoureux et déterminé.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPÉRIENCES -->
+            <div class="tl-group">
+                <h4><i class="fa-solid fa-briefcase"></i> Expériences</h4>
+                <div class="timeline">
+                    <div class="tl-item">
+                        <div class="tl-date">Mai 2025</div>
+                        <div class="tl-title">Participation — Concours EAMAU</div>
+                        <div class="tl-place">École Africaine des Métiers de l'Architecture et de l'Urbanisme</div>
+                        <p class="tl-desc">Participation au concours d'entrée à l'EAMAU, démontrant une capacité à se
+                            confronter à des défis académiques compétitifs et une ouverture aux disciplines techniques
+                            et créatives.</p>
+                    </div>
+                    <div class="tl-item" style="padding-bottom:0">
+                        <div class="tl-date">Juillet 2023</div>
+                        <div class="tl-title">Stage d'initiation à la bureautique informatique</div>
+                        <div class="tl-place">Bénin</div>
+                        <p class="tl-desc">Stage pratique d'initiation aux outils bureautiques et informatiques :
+                            traitement de texte, tableur, présentation et navigation sur internet. Première immersion
+                            concrète dans le monde numérique professionnel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="section-label">
+            <span class="section-num">04</span>
+            <span class="section-tag">Restons en contact</span>
+        </div>
+        <h2 class="section-title">Me <em>Contacter</em></h2>
+
+        <div class="contact-wrapper">
+            <div class="contact-left">
+                <h3>Une question,<br>une opportunité,<br>une collaboration ?</h3>
+                <div class="contact-detail">
+                    <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <div class="c-label">Email</div>
+                        <div class="c-value"><a href="mailto:meoralohounme@gmail.com">meoralohounme@gmail.com</a></div>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <div class="c-label">Téléphone</div>
+                        <div class="c-value">+229 01 92 54 88 55<br>+229 01 97 01 94 92<br>+229 01 95 05 93 98</div>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <div class="c-label">Adresse</div>
+                        <div class="c-value">Commune d'Abomey-Calavi<br>Quartier Tankpè Togoudo, Bénin</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" placeholder="Votre prénom" />
+                    </div>
+                    <div class="form-group">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" placeholder="Votre nom" />
+                    </div>
+                    <div class="form-group full">
+                        <label for="email">Adresse e-mail</label>
+                        <input type="email" id="email" placeholder="votre@email.com" />
+                    </div>
+                    <div class="form-group full">
+                        <label for="sujet">Sujet</label>
+                        <input type="text" id="sujet" placeholder="Objet de votre message" />
+                    </div>
+                    <div class="form-group full">
+                        <label for="msg">Message</label>
+                        <textarea id="msg" placeholder="Décrivez votre demande ou votre message…"></textarea>
+                    </div>
+                </div>
+                <button class="form-submit" onclick="sendForm()"><i class="fa-solid fa-paper-plane"></i> Envoyer le
+                    message</button>
+                <div id="form-success"><i class="fa-solid fa-circle-check"></i> Merci pour votre message ! Oria vous
+                    répondra très prochainement.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo-f">LOHOUNME Oria Méora Sèdo</div>
+        <div>© 2025 · Fait avec <span>♥</span> au Bénin 🇧🇯</div>
+    </footer>
+
+    <script>
+        function sendForm() {
+            const p = document.getElementById('prenom').value.trim();
+            const n = document.getElementById('nom').value.trim();
+            const e = document.getElementById('email').value.trim();
+            const s = document.getElementById('sujet').value.trim();
+            const m = document.getElementById('msg').value.trim();
+            if (!p || !n || !e || !m) {
+                alert('Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+            const btn = document.querySelector('.form-submit');
+
+            // Modification pour l'icône de chargement
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Envoi en cours…';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                document.getElementById('form-success').style.display = 'block';
+                document.getElementById('prenom').value = '';
+                document.getElementById('nom').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('sujet').value = '';
+                document.getElementById('msg').value = '';
+
+                // Reset du bouton avec l'icône originale
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Envoyer le message';
+                btn.disabled = false;
+            }, 900);
+        }
+
+        // Smooth reveal on scroll
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.ambition-card, .skill-item, .tl-item, .soft-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity .5s ease, transform .5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
